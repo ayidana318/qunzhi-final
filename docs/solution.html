@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群智管家｜解决方案与使用说明</title>
+<style>
+:root{--ink:#1d2340;--muted:#62698a;--accent:#5b4bdb;--line:#e4e5f4;--bg:#f7f7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:34px 22px 80px;background:#fff;min-height:100vh;box-shadow:0 0 50px #3a2e9910}
+h1{font-size:1.65rem;line-height:1.4;margin:0 0 10px;letter-spacing:-.02em}h2{font-size:1.18rem;margin-top:2em;padding-top:.2em;border-top:1px solid var(--line)}h3{font-size:1.03rem;margin-top:1.6em}
+a{color:var(--accent)}blockquote{margin:1.2em 0;padding:10px 16px;background:#f2f1ff;border-left:4px solid var(--accent);color:#4d4f72}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f2f1ff}
+code{background:#f0f0fa;padding:2px 5px;border-radius:5px;font-size:.9em}pre{overflow:auto;background:#f2f2fa;padding:14px;border-radius:10px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}ul,ol{padding-left:1.4em}li{margin:.3em 0}
+@media(max-width:600px){main{padding:24px 16px 60px}h1{font-size:1.4rem}}
+</style></head><body><main>
+<h1>群智管家 · 解决方案与使用说明</h1>
+<p><strong>版本：1.2.4（最终版）</strong><br><strong>赛道：赛道六「社群运营小组」</strong><br><strong>作品名：群智管家（页面标题：群管家）</strong></p>
+<h2>一句话</h2>
+<p>给学习群、品牌 IP 和训练营的运营人员一个 AI 工作台：学员在微信里的同一个入口提问、领任务、交作业；运营在一个页面里看清谁交了、谁卡住了、今天该找谁，并把答疑、督学、关怀和日报做成一条可确认的流程。</p>
+<h2>谁在用，卡在哪</h2>
+<p>一个 500 人的学习群每天有几千条消息。运营通常卡在四件事：</p>
+<ol>
+<li>同一道题每天回答几十遍；</li>
+<li>谁还没交作业，要翻名单、翻聊天、反复私聊；</li>
+<li>谁已经几天没说话，是真不需要提醒，还是卡住了，看不出来；</li>
+<li>每天结束还要手写统计和日报。</li>
+</ol>
+<p>群智管家的重点不是再做一个“会聊天的机器人”，而是把<strong>判断谁需要帮助、下一步做什么</strong>这件事放到一个工作台里。发送消息仍然由运营人员确认，避免误催和误打扰。</p>
+<h2>四个分工助手</h2>
+<table>
+<thead>
+<tr>
+<th>助手</th>
+<th>负责什么</th>
+<th>在页面里看到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>答疑助手</td>
+<td>先查当前营、当前学员可见的有效任务和已审核知识</td>
+<td>直接回答、原文依据、转人工</td>
+</tr>
+<tr>
+<td>日程助手</td>
+<td>把运营的一句话变成任务、截止时间、学员日程和通知</td>
+<td>任务发布、学员待办、提醒</td>
+</tr>
+<tr>
+<td>跟进助手</td>
+<td>把应交名单和已收到的提交逐人核对</td>
+<td>未交名单、需关注原因、建议动作</td>
+</tr>
+<tr>
+<td>日报助手</td>
+<td>汇总今天的进度、求助和下一步</td>
+<td>运营日报、历史快照</td>
+</tr>
+</tbody></table>
+<h2>最终版能做什么</h2>
+<ul>
+<li>老师、学员双身份登录；老师用登录码进入，学员从固定群入口或专属入口进入。</li>
+<li>老师创建工作台、发布任务、通知、设置截止时间、补交规则和提交标准；学员端显示“群内服务”和“我的日程”。</li>
+<li>学员提问、看老师原话、点任务提交、写求助；老师看到待答和主动求助。</li>
+<li>群聊内容可以手动粘贴、上传文件，或由老师选择“同步文件夹”自动读取；群聊只用于整理和核对，不把“我交了”这种话自动当作正式提交。</li>
+<li><strong>群聊附件</strong>：支持批量添加照片和视频；图片缩略图、点击放大；视频封面、在线播放；删除、替换附件；按消息关联，消息自动对应群成员。数据保存在浏览器本地或服务端（取决于在线/离线模式）。</li>
+<li>运营日报按北京时间统计；可复制、下载、查历史。</li>
+<li><strong>在线模式</strong>由服务端承载，学员、老师和数据可以跨设备同步；<strong>单文件离线模式</strong>在浏览器本地保存，适合无服务器演示和手机查看。</li>
+<li><strong>模型与降级</strong>：在线问答/日报使用硅基流动的 <code>deepseek-ai/DeepSeek-V3.2</code>；模型失败时仍可查明确原文、转人工、提交和按规则统计。离线模式使用本地规则和轻量分类器，不需要密钥。</li>
+</ul>
+<h2>微信聊天记录与附件：本次补的桥接</h2>
+<h3>事实边界</h3>
+<p>个人微信群没有官方读取群聊的接口，浏览器和“自主 Agent”都拿不到本机微信数据库。企业微信有官方会话存档，但需要企业管理员开通、授权和付费席位；普通个人微信群不适用。</p>
+<p>最终版原来支持的是“选一个微信导出文件夹 → 同步文件夹 → 自动导入 + 媒体入库”。这次根据组长提供的 <code>wechat-reader v1.2</code> 补了一个本机桥接：</p>
+<ol>
+<li>在电脑上安装 <code>wechat-reader v1.2</code>（会短暂重启/重新登录微信取密钥，需要扫码；按微信条款第三方读取客户端数据属于违规，存在账号风控风险，建议先用小号测试）。</li>
+<li>运行“群智管家微信读取助手”，从最近微信群中选择一个群，选日期；助手会读该群当天的文字、图片和视频。</li>
+<li>助手在 <code>Documents\群智管家-微信导入</code> 生成 <code>messages.json</code> 和 <code>media/</code>。</li>
+<li>最终版老师端点“同步文件夹”，选择这个文件夹，勾选“同步照片和视频”和“保持网页开启时，自动同步并发布更新”，点击“同步并发布日报”。</li>
+<li>之后网页每 45 秒检查一次；新的照片、视频会进入现有“群聊附件”，继续支持缩略图、视频封面、播放、删除、替换和消息/成员关联。</li>
+</ol>
+<p><strong>这不是把网页改造成能读微信数据库</strong>：浏览器读不到微信数据库，这一步必须由本机助手完成。助手只读、不发消息，也不上传到第三方；上传由最终版页面确认后完成。</p>
+<h3>验证过的部分</h3>
+<ul>
+<li>团队 1.2.4 交接记录：最终产品 68 项程序测试通过（含历史操作、权限、媒体和边界样本；详见团队交接手册）。</li>
+<li>使用最终版真实的 <code>readExport</code> 导入解析器验证助手输出：3 条消息、2 个媒体附件、0 个缺失。</li>
+<li>助手的启动批处理、群列表、日期/群选择、媒体下载和文件夹输出用模拟读取器跑通。</li>
+<li>二维码已实际解码验证。</li>
+<li><strong>尚未在你本人的微信账号上完成取密钥和真实群读取</strong>：这一步会重启微信并要求扫码，涉及账号授权，我没有擅自做。安装和运行方法见“微信读取助手”文档。</li>
+</ul>
+<h2>模型、密钥和部署</h2>
+<ul>
+<li><strong>在线模型</strong>：硅基流动 <code>deepseek-ai/DeepSeek-V3.2</code>。在线最终站点的老师端登录后，模型状态显示“已配置”。</li>
+<li><strong>密钥</strong>：只在服务端环境变量配置，前端 HTML 不保存、不展示密钥。公开仓库不包含任何 API Key、微信密钥或登录凭据。</li>
+<li><strong>离线模式</strong>：使用本地规则、答案库检索和轻量分类器；不调用外部模型，不需要密钥。</li>
+<li><strong>线上入口</strong>：<a href="https://qunzhi-camp.immanuelkant0803.chatgpt.site/">https://qunzhi-camp.immanuelkant0803.chatgpt.site/</a></li>
+<li><strong>国内手机/静态备用入口</strong>：<a href="https://ayidana318.github.io/qunzhi-final/">https://ayidana318.github.io/qunzhi-final/</a>（同一最终版单文件的离线镜像；数据只保存在当前浏览器）</li>
+<li><strong>演示老师码</strong>：<code>T682415</code>（演示营；只使用虚拟数据）</li>
+<li><strong>本地运行</strong>：下载 <code>index.html</code> 后直接用 Chrome/Edge 打开；不需要安装依赖。</li>
+<li><strong>微信读取助手</strong>：<code>/helper/群智管家-微信读取助手.zip</code>；详细步骤见 <code>微信读取助手使用说明</code>。</li>
+</ul>
+<h2>8 分钟路演建议</h2>
+<ul>
+<li>0:00–0:40 一个真实场景：500 人群里，运营不知道谁已经卡住。</li>
+<li>0:40–2:00 双身份入口、发布任务、学员提问/提交、老师名单变化。</li>
+<li>2:00–4:30 现场演示：群聊导入、照片/视频附件、缩略图和视频播放、关联消息。</li>
+<li>4:30–6:00 四个助手与同一份数据；模型失败仍回退；哪些必须人工确认。</li>
+<li>6:00–7:20 微信直读的真实边界：本机助手 + 同步文件夹，不冒充微信官方接口。</li>
+<li>7:20–8:00 总结：让运营少做重复的事，让真正需要帮助的人不被忽略。</li>
+</ul>
+<h2>数据与安全</h2>
+<ul>
+<li>公开演示只用虚拟数据；不要在公开演示中上传真实姓名、微信号、聊天原文和客户信息。</li>
+<li>微信读取器是第三方工具；取密钥涉及微信重新登录和账号风控，先读其 README，谨慎使用。</li>
+<li>在线服务的登录码、模型 Key、微信密钥均不得写入前端、仓库或截图。</li>
+<li>当前产品不会自动给学员发微信；群公告和个别关怀需要运营确认。</li>
+<li>离线模式的“同步文件夹”和媒体只保存在当前浏览器，不等于跨设备实时同步；跨设备请使用线上入口。</li>
+</ul>
+
+<hr><p><a href="usage.html">→ 使用说明</a> · <a href="../">→ 打开演示</a></p>
+</main></body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群智管家｜使用说明</title>
+<style>
+:root{--ink:#1d2340;--muted:#62698a;--accent:#5b4bdb;--line:#e4e5f4;--bg:#f7f7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:34px 22px 80px;background:#fff;min-height:100vh;box-shadow:0 0 50px #3a2e9910}
+h1{font-size:1.65rem;line-height:1.4;margin:0 0 10px;letter-spacing:-.02em}h2{font-size:1.18rem;margin-top:2em;padding-top:.2em;border-top:1px solid var(--line)}h3{font-size:1.03rem;margin-top:1.6em}
+a{color:var(--accent)}blockquote{margin:1.2em 0;padding:10px 16px;background:#f2f1ff;border-left:4px solid var(--accent);color:#4d4f72}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f2f1ff}
+code{background:#f0f0fa;padding:2px 5px;border-radius:5px;font-size:.9em}pre{overflow:auto;background:#f2f2fa;padding:14px;border-radius:10px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}ul,ol{padding-left:1.4em}li{margin:.3em 0}
+@media(max-width:600px){main{padding:24px 16px 60px}h1{font-size:1.4rem}}
+</style></head><body><main>
+<h1>群智管家 · 使用说明</h1>
+<p><strong>版本：1.2.4</strong><br><strong>赛道：赛道六「社群运营小组」</strong></p>
+<h2>1. 最快打开方式</h2>
+<h3>国内手机 / 网络优先：静态演示版</h3>
+<p>打开：<a href="https://ayidana318.github.io/qunzhi-final/">https://ayidana318.github.io/qunzhi-final/</a></p>
+<ol>
+<li>点“老师”。</li>
+<li>登录码输入：<code>T682415</code></li>
+<li>点“进入老师端”。</li>
+<li>数据只保存在当前浏览器，适合评委试用、手机查看和无服务器演示。</li>
+</ol>
+<h3>在线联调版（完整云服务）</h3>
+<p>打开：<a href="https://qunzhi-camp.immanuelkant0803.chatgpt.site/">https://qunzhi-camp.immanuelkant0803.chatgpt.site/</a></p>
+<ul>
+<li>老师端演示码：<code>T682415</code></li>
+<li>学员端演示码：<code>S391726</code></li>
+<li>使用虚构数据。该入口依赖原托管网络；若某网络无法访问，请使用上面的静态演示版。</li>
+</ul>
+<h2>2. 老师端怎么用</h2>
+<p>登录后进入工作台，可以看到：</p>
+<ul>
+<li>当前任务、提交率、未交与需关注名单；</li>
+<li>“布置任务”“发通知”“导入群聊”“导入知识”；</li>
+<li>“工作台 / 任务布置 / 运营日报 / 知识库 / 管理设置”。</li>
+</ul>
+<p>典型流程：</p>
+<ol>
+<li>在“任务布置”里发布任务，写清截止时间、提交内容和方式。</li>
+<li>学员在群入口或日程里看到任务，提问、提交或求助。</li>
+<li>老师在“待答 / 帮助 / 未交”中处理需要跟进的学员。</li>
+<li>到“运营日报”看今天的提交、提问、求助和下一步；可复制或下载。</li>
+<li>需要导入聊天时，点“导入群聊”，粘贴文字或上传导出文件。</li>
+<li>需要导入照片/视频时，进入“同步文件夹”或“群聊附件”。</li>
+</ol>
+<h2>3. 聊天记录与照片/视频</h2>
+<h3>手动导入</h3>
+<ul>
+<li>支持 TXT、JSON、CSV、HTML、Markdown 等文本格式。</li>
+<li>JSON 可以带 <code>attachments</code> 字段，指向同目录下的 <code>media/</code>。</li>
+<li>群聊附件由最终版页面管理：批量添加、图片缩略图、点击放大、视频封面与在线播放、删除/替换、按消息和成员关联。</li>
+</ul>
+<h3>自动读取：微信读取助手</h3>
+<ol>
+<li>在电脑上解压 <code>helper/群智管家-微信读取助手.zip</code>。</li>
+<li>双击 <code>安装微信读取器.bat</code>，完成 <code>wechat-reader v1.2</code> 安装。它会短暂重启/重新登录微信取密钥，需要扫码；这是第三方读取，存在账号风控风险，重要账号先用小号测试。</li>
+<li>双击 <code>群智管家（小程序窗口）.lnk</code>（或对应 <code>.bat</code>），老师端登录，点“同步文件夹”。</li>
+<li>选择 <code>C:\Users\&lt;用户名&gt;\Documents\群智管家-微信导入</code>，勾选“同步照片和视频”和“保持网页开启时，自动同步并发布更新”。</li>
+<li>双击 <code>启动微信读取助手.bat</code>，选择微信群、日期、是否包含媒体。</li>
+<li>助手会写入 <code>messages.json + media/</code>，最终版页面每 45 秒自动检查、导入并上传；照片视频进入“群聊附件”。</li>
+</ol>
+<p>详细步骤和风险提示见 <code>微信读取助手使用说明.md</code>。</p>
+<h2>4. 模型与密钥</h2>
+<ul>
+<li><strong>在线模型</strong>：硅基流动 <code>deepseek-ai/DeepSeek-V3.2</code>。</li>
+<li>在线站点老师端登录后，接口会返回模型状态“已配置”。当前线上模型账户已配置。</li>
+<li>密钥只在服务端环境变量中保存，前端网页、仓库和活动截图都不包含密钥。</li>
+<li>离线单文件模式使用本地规则、已审核答案检索和轻量分类器；不需要 API Key。</li>
+<li>如果要重新部署在线服务：在服务端配置硅基流动 API Key 和模型 <code>deepseek-ai/DeepSeek-V3.2</code>，不要把 Key 写进 HTML、日志或提交包。</li>
+</ul>
+<h2>5. 本地运行</h2>
+<ol>
+<li>下载仓库根目录的 <code>index.html</code>。</li>
+<li>直接用 Chrome 或 Edge 打开。</li>
+<li>选择“老师”，登录码 <code>T682415</code>，点“进入老师端”。</li>
+<li>数据只保存在当前浏览器；清空浏览器存储或换设备后不会共享。</li>
+</ol>
+<h2>6. 源码和演示</h2>
+<ul>
+<li>源码仓库：<a href="https://github.com/ayidana318/qunzhi-final">https://github.com/ayidana318/qunzhi-final</a></li>
+<li>最终离线单文件：<code>index.html</code> / <code>source/qunzhi-1.2.4-final.html</code></li>
+<li>微信读取助手：<code>helper/群智管家-微信读取助手.zip</code></li>
+<li>演示视频：<code>demo/qunzhi-demo.mp4</code></li>
+<li>团队 1.2.3 后端交付参考：<code>source/qunzhi-1.2.3-backend.zip</code></li>
+</ul>
+<h2>7. 边界</h2>
+<ul>
+<li>个人微信群没有官方读取接口；本机助手是第三方读取，不能当作微信官方能力。</li>
+<li>网页不会自动给学员发微信；发送与个别关怀由运营人员确认。</li>
+<li>静态演示版没有云端数据库，不能代表多用户同步；跨设备联调使用在线入口。</li>
+<li>只用虚拟或已授权的数据；不要公开真实姓名、微信号、聊天原文和客户信息。</li>
+</ul>
+
+<hr><p><a href="solution.html">→ 解决方案</a> · <a href="../">→ 打开演示</a></p>
+</main></body></html>
